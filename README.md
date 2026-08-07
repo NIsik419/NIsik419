@@ -48,11 +48,19 @@
 ---
 
 ### 🌏 KOIN — 외국인 커뮤니티 서비스
-*(팀 프로젝트 · koin-kr organization)*
+*(팀 프로젝트 · koin-kr organization · ~9인 팀 백엔드)*
 
-스타트업 단계 실서비스 백엔드 개발. 인증 도메인 배포, partial unique index 기반 동시성 제어, pg_trgm vs tsvector 검색 실험, 프로필 이미지 기능 개발.
+스타트업 단계 실서비스 백엔드 개발. 인증 도메인 배포, partial unique index 기반 동시성 제어, pg_trgm vs tsvector 검색 실험, 카메라-투-콘텐츠 AI 연동 담당.
 
-[![Repo](https://img.shields.io/badge/GitHub-koin__web-181717?style=flat-square&logo=github)](https://github.com/koin-kr/koin_server)
+**트러블슈팅 하이라이트**
+- 한국어↔영어 교차 검색을 pg_trgm·tsvector 양쪽으로 실측 비교해 tsvector는 유사도 0으로 완전 불가함을 확인 → 이 결과 하나로 번역 API 계획(KN-103)을 통째로 폐기하고 AI가 검색 키워드를 한/영/사용자언어 3개로 직접 생성하는 구조로 전환
+- 관리자 배너 동시 활성화 시 중복 활성 배너가 생기는 경합 조건 발견 → 낙관적 락은 서로 다른 row 충돌은 못 잡는다고 판단해 `is_active=true` 부분 유니크 인덱스로 DB 레벨에서 "활성 배너 최대 1개" 제약을 강제
+- 대댓글 멘션 하드 삭제가 조용히 무시되는 버그를 영속성 컨텍스트 상태 추적 끝에 원인 특정 — 부모 컬렉션이 이미 로드된 상태에서 `cascade+orphanRemoval`이 delete를 취소하는 것이었고, 벌크 UPDATE로 참조를 먼저 끊는 방식으로 해결
+- Gemini→GPT-4o 마이그레이션 중 단색 테스트 이미지로는 통과했던 스키마가 실제 사진에서 `InvalidDefinitionException`으로 깨지는 걸 발견 — `@Builder`가 no-args 생성자를 억제해서 생긴 문제로, 실전 데이터로 재검증하지 않았으면 배포 후 전체 이미지 분석이 실패했을 결함
+- 카메라로 인식한 콘텐츠에 큐레이션을 연결하는 기능에서 큐레이션을 게시글과 같은 DTO로 응답했다가 제목·썸네일이 빈 값으로 나가는 버그 발생 — 같은 테이블에서 나온다는 것과 같은 구조로 담을 수 있다는 건 다른 문제임을 확인하고 전용 DTO로 분리
+- 인증 도메인 검증 강화 배포 시 프론트가 아직 신형 값을 안 보내는 상태에서 백엔드가 먼저 구형 값을 막아 신규가입 500 오류 발생 → 스키마 변경은 프론트 배포 확산 시점을 먼저 확인한 뒤 강화하는 순서를 팀 규칙으로 문서화
+
+[![Repo](https://img.shields.io/badge/GitHub-koin__server-181717?style=flat-square&logo=github)](https://github.com/koin-kr/koin_server)
 
 ---
 
