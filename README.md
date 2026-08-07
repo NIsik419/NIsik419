@@ -50,7 +50,7 @@
 
 스타트업 단계 실서비스 백엔드 개발. 인증 도메인 배포, partial unique index 기반 동시성 제어, pg_trgm vs tsvector 검색 실험, 프로필 이미지 기능 개발.
 
-[![Repo](https://img.shields.io/badge/GitHub-koin__web-181717?style=flat-square&logo=github)](https://github.com/koin-kr/koin_web)
+[![Repo](https://img.shields.io/badge/GitHub-koin__web-181717?style=flat-square&logo=github)](https://github.com/koin-kr/koin_server)
 
 ---
 
