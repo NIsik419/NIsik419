@@ -32,7 +32,9 @@
 ## 📌 Projects
 
 ### ☕ cafun — ABSA 기반 카페 리뷰 추천 서비스
-2인 팀 캡스톤 프로젝트. NestJS → Spring Boot 3.3 마이그레이션, PostgreSQL + Flyway, Spring Security + JWT, TestContainers, k6 부하테스트.
+*(2인 팀 프로젝트)*
+
+캡스톤 프로젝트. NestJS → Spring Boot 3.3 마이그레이션, PostgreSQL + Flyway, Spring Security + JWT, TestContainers, k6 부하테스트.
 백엔드 아키텍처 설계, ML 모델(DualHeadBERT 기반 ABSA) 학습, 프론트엔드(Next.js) 전반 담당.
 
 **트러블슈팅 하이라이트**
@@ -41,7 +43,7 @@
 - `@TransactionalEventListener(AFTER_COMMIT)`로 캐시 갱신 시 커밋 전 stale read 문제 해결
 - 클래스 불균형 상황에서 val_loss는 오해를 주는 지표 → negative F1로 early stopping 기준 변경
 
-[→ Repo 링크]()
+[![Repo](https://img.shields.io/badge/GitHub-cafun__backend-181717?style=flat-square&logo=github)](https://github.com/NIsik419/cafun_backend)
 
 ---
 
