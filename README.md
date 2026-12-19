@@ -1,75 +1,76 @@
-# 안녕하세요, 지민입니다 👋
+# 김지민 · Backend / AI Product Engineer
 
 **답을 검증하는 개발자**입니다.
-문제를 발견하면 원인을 먼저 가설로 세우고, 직접 검증한 뒤 고칩니다.
 
-- 🎓 서울과학기술대학교 컴퓨터공학과 4학년
-- 🔍 Backend Developer / 2026년 하반기 채용 준비 중
-- 🌱 Spring Boot, PostgreSQL, 분산 시스템 학습 중
+문제를 발견하면 원인을 가설로 세우고, 측정과 재현으로 검증한 뒤 고칩니다.  
+Spring Boot 백엔드와 AI 기능을 실제 서비스에 연결하고, 동시성·검색·배포 과정에서 생기는 문제를 끝까지 추적합니다.
 
----
+- 서울과학기술대학교 컴퓨터공학과 4학년
+- 2026년 하반기 백엔드·AI 제품 엔지니어 채용 준비 중
+- 관심 분야: PostgreSQL 동시성·검색, LLM 도구 호출, 에이전트 평가와 비용 측정
 
-## 🛠 Tech Stack
+## Selected Work
 
-**Backend**
-![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white)
-![NestJS](https://img.shields.io/badge/NestJS-E0234E?style=flat-square&logo=nestjs&logoColor=white)
+### KOIN — 외국인 커뮤니티 서비스
 
-**Database**
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-![Flyway](https://img.shields.io/badge/Flyway-CC0200?style=flat-square&logo=flyway&logoColor=white)
+스타트업 단계 실서비스의 백엔드 개발에 참여하고 있습니다. 약 9인 백엔드 팀에서 인증 도메인, 동시성 제어, 한·영 검색, 카메라 기반 AI 콘텐츠 연동을 담당했습니다.
 
-**Infra / DevOps**
-![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonaws&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+- 한국어↔영어 교차 검색을 `pg_trgm`과 `tsvector`로 실측 비교해, 번역 API 중심 계획을 폐기하고 AI가 한·영·사용자 언어로 검색 키워드를 생성하는 구조로 전환
+- 관리자 배너 동시 활성화 경합을 발견하고, 서로 다른 row의 충돌은 낙관적 락으로 막을 수 없다고 판단해 `is_active = true` 부분 유니크 인덱스로 DB 레벨 제약 적용
+- 대댓글 멘션 하드 삭제가 무시되는 문제를 영속성 컨텍스트 상태 추적으로 특정하고, 벌크 UPDATE로 참조를 먼저 끊는 방식으로 해결
+- Gemini에서 GPT-4o로 마이그레이션하며 실제 사진에서만 드러나는 스키마 결함을 발견하고 실전 데이터로 재검증
+- 인증 스키마 강화 배포에서 프론트 확산 시점보다 백엔드 검증이 먼저 적용돼 발생한 가입 오류를 분석하고, 배포 순서를 팀 규칙으로 문서화
 
-**Frontend**
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
+> 협업 레포는 비공개라 코드 링크 대신 담당 범위와 검증 결과를 중심으로 정리했습니다.
 
----
+### [cafun](https://github.com/NIsik419/projectwithspring) — ABSA 기반 카페 추천 서비스
 
-## 📌 Projects
+2인 캡스톤 프로젝트입니다. 성수동 카페 304곳의 리뷰를 DualHeadBERT 기반 ABSA 모델로 분석해 aspect 기반 추천을 제공합니다. 백엔드 아키텍처, ML 모델 학습, Next.js 프론트엔드를 담당했습니다.
 
-### ☕ cafun — ABSA 기반 카페 리뷰 추천 서비스
-*(2인 팀 프로젝트)*
+- NestJS + 헥사고날 구조에서 Spring Boot + 모듈러 모놀리스 + 클린 아키텍처로 마이그레이션
+- PostgreSQL, Flyway, Spring Security + JWT, TestContainers 적용
+- `pg_trgm similarity()`가 GIN 인덱스를 타지 못하는 구조를 확인하고 `%` 연산자로 전환
+- `ConcurrentHashMap` 순회 순서의 비결정성을 cafe ID 보조 정렬 키로 해결
+- `@TransactionalEventListener(AFTER_COMMIT)`로 커밋 전 캐시 갱신에 따른 stale read 방지
+- 클래스 불균형 상황에서 `val_loss` 대신 negative F1을 early stopping 기준으로 사용
+- 추천 API를 k6로 측정해 50 VU, 30초 기준 337 req/s, p95 70ms, 에러율 0% 확인
 
-캡스톤 프로젝트. NestJS → Spring Boot 3.3 마이그레이션, PostgreSQL + Flyway, Spring Security + JWT, TestContainers, k6 부하테스트.
-백엔드 아키텍처 설계, ML 모델(DualHeadBERT 기반 ABSA) 학습, 프론트엔드(Next.js) 전반 담당.
+### [book-club-game](https://github.com/NIsik419/book-club-game) — Live2D 기반 책 동아리 게임
 
-**트러블슈팅 하이라이트**
-- pg_trgm `similarity()`는 구조적으로 GIN 인덱스를 못 타는 문제 → `%` 연산자로 전환
-- `ConcurrentHashMap` 순회 순서 비결정성 → cafe ID를 보조 정렬 키로 추가해 해결
-- `@TransactionalEventListener(AFTER_COMMIT)`로 캐시 갱신 시 커밋 전 stale read 문제 해결
-- 클래스 불균형 상황에서 val_loss는 오해를 주는 지표 → negative F1로 early stopping 기준 변경
+책을 읽고 등록하면 장르 점수가 쌓이고, 담당 부원이 동아리에 합류하는 수집형 웹앱을 만들고 있습니다.
 
-[![Repo](https://img.shields.io/badge/GitHub-cafun__backend-181717?style=flat-square&logo=github)](https://github.com/NIsik419/cafun_backend)
+- Spring Boot, Spring Security + JWT, JPA, PostgreSQL
+- React, Vite, TypeScript, PWA
+- Live2D 캐릭터와 로비·해금 CG를 연결하는 게임 구조 설계 중
 
----
+### [seoul-tourist](https://github.com/NIsik419/seoul-tourist) — KOIN 홍보용 3D 웹 투어
 
-### 🌏 KOIN — 외국인 커뮤니티 서비스
-*(팀 프로젝트 · koin-kr organization · ~9인 팀 백엔드)*
+홍대와 경복궁을 브라우저에서 걸어보며 KOIN의 번역·스캔·정산 기능을 체험하는 싱글플레이 웹 투어입니다.
 
-스타트업 단계 실서비스 백엔드 개발. 인증 도메인 배포, partial unique index 기반 동시성 제어, pg_trgm vs tsvector 검색 실험, 카메라-투-콘텐츠 AI 연동 담당.
+- TypeScript 기반 3D 웹 체험
+- 상품·영수증·메뉴 스캔, 직원에게 물어볼 말 카드, 사진 촬영 등 실제 사용 흐름을 게임 형태로 구성
+- 모바일 브라우저 조작과 지역별 투어 구성 구현
 
-**트러블슈팅 하이라이트**
-- 한국어↔영어 교차 검색을 pg_trgm·tsvector 양쪽으로 실측 비교해 tsvector는 유사도 0으로 완전 불가함을 확인 → 이 결과 하나로 번역 API 계획(KN-103)을 통째로 폐기하고 AI가 검색 키워드를 한/영/사용자언어 3개로 직접 생성하는 구조로 전환
-- 관리자 배너 동시 활성화 시 중복 활성 배너가 생기는 경합 조건 발견 → 낙관적 락은 서로 다른 row 충돌은 못 잡는다고 판단해 `is_active=true` 부분 유니크 인덱스로 DB 레벨에서 "활성 배너 최대 1개" 제약을 강제
-- 대댓글 멘션 하드 삭제가 조용히 무시되는 버그를 영속성 컨텍스트 상태 추적 끝에 원인 특정 — 부모 컬렉션이 이미 로드된 상태에서 `cascade+orphanRemoval`이 delete를 취소하는 것이었고, 벌크 UPDATE로 참조를 먼저 끊는 방식으로 해결
-- Gemini→GPT-4o 마이그레이션 중 단색 테스트 이미지로는 통과했던 스키마가 실제 사진에서 `InvalidDefinitionException`으로 깨지는 걸 발견 — `@Builder`가 no-args 생성자를 억제해서 생긴 문제로, 실전 데이터로 재검증하지 않았으면 배포 후 전체 이미지 분석이 실패했을 결함
-- 카메라로 인식한 콘텐츠에 큐레이션을 연결하는 기능에서 큐레이션을 게시글과 같은 DTO로 응답했다가 제목·썸네일이 빈 값으로 나가는 버그 발생 — 같은 테이블에서 나온다는 것과 같은 구조로 담을 수 있다는 건 다른 문제임을 확인하고 전용 DTO로 분리
-- 인증 도메인 검증 강화 배포 시 프론트가 아직 신형 값을 안 보내는 상태에서 백엔드가 먼저 구형 값을 막아 신규가입 500 오류 발생 → 스키마 변경은 프론트 배포 확산 시점을 먼저 확인한 뒤 강화하는 순서를 팀 규칙으로 문서화
+## Collaboration
 
-[![Repo](https://img.shields.io/badge/GitHub-koin__server-181717?style=flat-square&logo=github)](https://github.com/koin-kr/koin_server)
+- **KOIN** · 약 9인 백엔드 팀 · 인증, 동시성, 검색, 카메라 AI 연동 담당
+- **cafun** · 2인 팀 · 백엔드 아키텍처, ABSA 모델, 프론트엔드 담당
 
----
+협업 프로젝트에서는 맡은 기능을 구현하는 데서 끝내지 않고, 실패 조건을 재현하고 팀이 재사용할 수 있는 규칙과 문서로 남기는 것을 중요하게 생각합니다.
 
-## 📫 Contact
+## Tech Stack
 
-- Email:
-- Blog:
-- Notion Portfolio:
+**Backend**  
+Java · Spring Boot · NestJS · PostgreSQL · Flyway · Spring Security
 
----
+**AI / Data**  
+Python · PyTorch · DualHeadBERT · LLM API 연동 · ABSA
 
-<!-- ⭐ From [지민's GitHub](https://github.com/yourusername) -->
+**Infra / Frontend**  
+Docker · AWS · TypeScript · Next.js · React
+
+## Currently Building
+
+- Python AI 서빙 포트폴리오: FastAPI, 스트리밍, tool calling, MCP, 비용 기록, 모델 폴백, 평가
+- Live2D 기반 책 동아리 게임
+- Spring Boot와 PostgreSQL의 동시성·트랜잭션·검색 최적화 실험
